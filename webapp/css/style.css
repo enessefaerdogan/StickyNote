@@ -1,0 +1,210 @@
+.stnPage {
+  background: #f5f6f7;
+}
+
+.stnCard.sapMCustomTile{
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+
+  height: 20rem;
+  margin: 0 10px 10px 0;
+
+  box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+  transform: translate3d(0,0,0);
+  transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+
+  filter: saturate(1.02);
+}
+
+.stnCard.sapMCustomTile:hover{
+  transform: translate3d(0,-8px,0);
+  box-shadow: 0 22px 55px rgba(0,0,0,0.18);
+}
+
+.stnCard.sapMCustomTile:active{
+  transform: translate3d(0,-4px,0) scale(0.99);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.16);
+}
+
+.stnCard.sapMCustomTile::after{
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+
+  opacity: 0;
+  transform: translateX(-70%) rotate(12deg);
+
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.18) 35%,
+    rgba(255,255,255,0.55) 50%,
+    rgba(255,255,255,0.18) 65%,
+    rgba(255,255,255,0) 100%
+  );
+
+  transition: opacity 160ms ease;
+}
+
+.stnCard.sapMCustomTile:hover::after{
+  opacity: 1;
+  animation: stnShimmer 900ms ease forwards;
+}
+
+@keyframes stnShimmer{
+  0%   { transform: translateX(-70%) rotate(12deg); }
+  100% { transform: translateX(70%)  rotate(12deg); }
+}
+
+.stnCardInner{
+  padding: 18px;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.stnCardTitleEllipsis{
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: .2px;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stnCardBodyClamp{
+  margin-top: 10px;
+  opacity: 0.88;
+  line-height: 1.35rem;
+  flex: 1 1 auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  overflow: hidden;
+}
+
+.stnCardFooter{
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.stnAddDialog .sapMDialogScrollCont { padding-right: 12px !important; }
+.stnAddDialog .sapUiSmallMargin { margin-right: 0 !important; }
+
+.stnAddDialog .stnField .sapMInputBaseInner,
+.stnAddDialog .stnField .sapMTextAreaInner{
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.stnAddDialog .sapMDialogFooter .sapMBtn .sapMBtnInner{
+  border-radius: 12px !important;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.stnAddDialog .sapMDialogFooter .sapMBtn:hover .sapMBtnInner{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.16);
+}
+
+.stnAddDialog .sapMDialogFooter .sapMBtn:active .sapMBtnInner{
+  transform: translateY(-1px) scale(0.99);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.14);
+}
+
+.stnAddDialog .stnDangerBtn .sapMBtnInner{
+  border-color: rgba(219, 68, 55, 0.45) !important;
+  box-shadow: 0 8px 18px rgba(219, 68, 55, 0.18);
+}
+
+.stnAddDialog .stnDangerBtn:hover .sapMBtnInner{
+  box-shadow: 0 14px 30px rgba(219, 68, 55, 0.24);
+}
+
+
+.stnTopBar .sapMBtnEmphasized .sapMBtnInner{
+  border-radius: 12px !important;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+}
+
+.stnTopBar .sapMBtnEmphasized:hover .sapMBtnInner{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+  filter: brightness(1.03);
+}
+
+.stnTopBar .sapMBtnEmphasized:active .sapMBtnInner{
+  transform: translateY(-1px) scale(0.99);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.16);
+}
+
+
+.stnColorGrid{
+  gap: 6px !important;
+  padding: 4px 0 !important;
+}
+
+.stnSwatch{
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.stnSwatch:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.18) !important;
+  filter: brightness(1.03);
+}
+
+.stnSwatch:active{
+  transform: translateY(-1px) scale(0.98);
+}
+
+.stnPaletteWrap{ display:inline-flex; align-items:center; }
+
+.stnColorInput{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(0,0,0,0.22);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.stnColorInput::-webkit-color-swatch-wrapper{ padding: 0; }
+.stnColorInput::-webkit-color-swatch{
+  border: none;
+  border-radius: 8px;
+}
+
+.stnColorInput::-moz-color-swatch{
+  border: none;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .stnCard.sapMCustomTile,
+  .stnCard.sapMCustomTile::after,
+  .stnTopBar .sapMBtnEmphasized .sapMBtnInner,
+  .stnAddDialog .sapMDialogFooter .sapMBtn .sapMBtnInner,
+  .stnSwatch{
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.stnAddDialog .sapMDialogScrollCont{
+  padding-right: 5% !important;  
+  box-sizing: border-box !important;
+}
+
+.stnAddDialog .sapMDialogSection{
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}

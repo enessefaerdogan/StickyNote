@@ -1,0 +1,50 @@
+<mvc:View
+  controllerName="com.smod.ux.stn.stickynote.controller.View1"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  displayBlock="true"
+  height="100%">
+
+  <ScrollContainer height="100%" width="100%" vertical="true" class="stnPage">
+
+    <VBox class="sapUiSmallMargin">
+      <Toolbar class="stnTopBar">
+        <Title text="Sticky Notes" level="H3" />
+        <ToolbarSpacer />
+        <Button
+          text="Yeni Not Ekle"
+          type="Emphasized"
+          icon="sap-icon://add"
+          press="onOpenAddNote" />
+      </Toolbar>
+    </VBox>
+
+    <FlexBox
+      id="cardsBox"
+      class="stnCardsWrap sapUiSmallMargin"
+      wrap="Wrap"
+      justifyContent="Start"
+      alignItems="Start"
+      items="{notes>/items}">
+
+      <items>
+        <CustomTile class="stnCard" press="onNotePress">
+          <layoutData>
+            <FlexItemData baseSize="calc((100% - 4 * 10px) / 5)" />
+          </layoutData>
+
+          <VBox class="stnCardInner" renderType="Bare">
+            <Text text="{notes>title}" wrapping="false" class="stnCardTitleEllipsis" />
+            <Text
+  text="{path:'notes>content', formatter: '.formatContentPreview'}"
+  wrapping="true"
+  class="stnCardBodyClamp" />
+
+          </VBox>
+        </CustomTile>
+      </items>
+
+    </FlexBox>
+
+  </ScrollContainer>
+</mvc:View>
